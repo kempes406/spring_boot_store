@@ -63,6 +63,8 @@ public class MyUserDetailsService implements UserDetailsService {
         if (userRepository.findByPseudonym(user.getPseudonym()).isPresent()) {
             throw new StoreException(ErrorMessages.INVALID_USER);
         }
+        // JPA save() updates an existing row when the id is set.
+        user.setId(null);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
